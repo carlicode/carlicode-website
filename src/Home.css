@@ -1,0 +1,67 @@
+.home { --home-x: clamp(24px, 8vw, 130px); }
+.home h1 em, .home h2 em { color: var(--pink); font-style: italic; }
+.home h2 { font-size: clamp(2.5rem, 4.6vw, 4.2rem); line-height: 1; margin: 0; }
+
+/* 1 y 2. Quién soy + dos caminos, en la primera pantalla */
+.home-hero { min-height: 100svh; padding: 120px var(--home-x) 48px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px clamp(30px, 5vw, 80px); align-content: center; align-items: center; position: relative; overflow: hidden; }
+.home-hero::before { content: ""; position: absolute; inset: auto -10% -40% 30%; height: 80%; background: radial-gradient(closest-side, #8b2cf555, transparent); pointer-events: none; }
+.home-hero h1 { font-size: clamp(2.9rem, 5.8vw, 5.6rem); line-height: .97; letter-spacing: -.04em; margin: 0; }
+.home-lede { font-size: clamp(1.08rem, 1.5vw, 1.3rem); line-height: 1.55; color: #d8d3e9; max-width: 500px; margin: 24px 0 0; }
+.home-portrait { margin: 0; position: relative; justify-self: end; width: min(100%, 44svh, 400px); min-width: 240px; }
+.home-portrait::after { content: ""; position: absolute; inset: 0; transform: translate(14px, 14px); border: 2px solid var(--cyan); }
+.home-portrait img { position: relative; z-index: 1; width: 100%; height: auto; display: block; aspect-ratio: 1; }
+.home-paths { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; position: relative; }
+.home-path { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: 24px 26px; border: 1px solid #ffffff45; border-radius: 6px; background: #0d0b19; transition: border-color .2s ease, background .2s ease; }
+.home-path > svg { color: var(--cyan); }
+.home-path strong { display: block; font-size: 1.3rem; letter-spacing: -.02em; }
+.home-path small { display: block; margin-top: 4px; font-size: .96rem; line-height: 1.4; color: #c9c4da; }
+.home-path:hover { border-color: var(--cyan); background: #31e7f614; }
+.home-path-learn { background: var(--pink); border-color: var(--pink); color: #1d0920; }
+.home-path-learn > svg, .home-path-learn small { color: #1d0920; }
+.home-path-learn:hover { background: var(--cyan); }
+
+/* 3. Por dónde empezar */
+.home-start { padding: clamp(64px, 8vw, 110px) var(--home-x); scroll-margin-top: 60px; }
+.home-pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 42px 0 36px; }
+.home-piece { height: 100%; display: flex; flex-direction: column; border: 1px solid #ffffff1f; border-radius: 6px; overflow: hidden; background: #ffffff06; transition: border-color .2s ease; }
+.home-piece:hover { border-color: var(--cyan); }
+.home-piece img, .home-piece-topics { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.home-piece-topics { list-style: none; margin: 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 8px; align-content: center; justify-content: center; background: linear-gradient(135deg, #2a1170, #7a26dd); }
+.home-piece-topics li { padding: 7px 13px; border-radius: 99px; background: #070711b0; font-size: .86rem; font-weight: 600; }
+.home-piece > div { flex: 1; display: flex; flex-direction: column; padding: 22px; }
+.home-piece h3 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 8px; }
+.home-piece p { color: #c9c4da; line-height: 1.5; margin: 0 0 20px; }
+.home-piece .home-piece-kind { color: var(--cyan); font-size: .84rem; font-weight: 600; margin-bottom: 8px; }
+.home-piece-cta { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+
+/* 4. Una sola franja de números y marcas */
+.home-proof { padding: 52px 0 48px; display: grid; gap: 48px; border-block: 1px solid #ffffff1c; background: #0d0b19; }
+.home-proof > * { min-width: 0; }
+.home-proof dl { margin: 0; padding: 0 var(--home-x); display: flex; justify-content: space-around; gap: 24px; text-align: center; }
+.home-proof dl div { display: flex; flex-direction: column-reverse; gap: 8px; }
+.home-proof dd { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--cyan); }
+.home-proof dt { font-size: .92rem; color: #b9b4ca; }
+
+/* 5. Contacto. El pie ya no repite el mismo llamado en el inicio: solo deja las redes. */
+.home-contact { padding: clamp(72px, 9vw, 120px) var(--home-x); text-align: center; }
+.home-contact p { color: #c9c4da; font-size: 1.1rem; margin: 20px 0 30px; }
+.home + .site-footer .footer-main { display: block; padding-block: 36px; border-top: 1px solid #ffffff1c; }
+.home + .site-footer .footer-main > :first-child, .home + .site-footer .footer-contact { display: none; }
+.home + .site-footer .footer-links { max-width: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 34px; }
+
+@media (max-width: 900px) {
+  .home-hero { min-height: 0; padding-top: 130px; }
+  .home-paths, .home-pieces { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .home-hero { grid-template-columns: 1fr; gap: 24px; padding-block: 100px 36px; }
+  .home-hero h1 { font-size: 2.75rem; }
+  .home-hero .eyebrow { margin-bottom: 14px; }
+  .home-portrait { justify-self: start; grid-row: 1; width: 130px; min-width: 0; }
+  .home-portrait::after { transform: translate(8px, 8px); }
+  .home-path { gap: 14px; padding: 18px; }
+  .home-paths { gap: 12px; }
+  .home-proof dl { gap: 14px; justify-content: space-between; }
+  .home-proof dd { font-size: 1.6rem; }
+  .home-proof dt { font-size: .78rem; }
+}

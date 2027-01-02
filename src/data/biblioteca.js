@@ -1,18 +1,24 @@
-// Datos del museo (/museo). Las piezas vienen de content/aportes/aportes.csv (A001–A087) vía `npm run museo:build`,
+// Datos de la biblioteca (/biblioteca, antes /museo). Las piezas vienen de content/aportes/aportes.csv (A001–A087) vía `npm run museo:build`,
 // que genera src/data/aportes.json y las fotos WebP en public/museo/. Los hitos de abajo se escriben a mano.
 // date: "AAAA", "AAAA-MM" o "AAAA-MM-DD"; null = sin fecha (va al final de la línea de tiempo).
 import aportes from "./aportes.json";
-import * as en from "./museo.en";
+import * as en from "./biblioteca.en";
 
-export const rooms = [
-  { id: "escenarios", name: { es: "Escenarios", en: "Stages" }, text: { es: "Charlas, paneles y conferencias.", en: "Talks, panels and conferences." } },
-  { id: "contenido", name: { es: "Contenido", en: "Content" }, text: { es: "Podcasts, entrevistas y videos.", en: "Podcasts, interviews and videos." } },
-  { id: "comunidad", name: { es: "Comunidad", en: "Community" }, text: { es: "Embajadurías y comunidades que lidero o acompaño.", en: "Ambassador roles and communities I lead or support." } },
-  { id: "mentorias", name: { es: "Mentorías", en: "Mentoring" }, text: { es: "Hackathons y espacios donde acompaño a otras personas.", en: "Hackathons and spaces where I support other people." } },
-  { id: "educacion", name: { es: "Educación", en: "Education" }, text: { es: "Talleres, cursos y formación.", en: "Workshops, courses and training." } },
-  { id: "codigo", name: { es: "Código", en: "Code" }, text: { es: "Proyectos, competencias y cosas que construí.", en: "Projects, competitions and things I built." } },
-  { id: "vida", name: { es: "Vida", en: "Life" }, text: { es: "Los momentos que cambiaron el camino.", en: "The moments that changed the path." } },
+// Los estantes agrupan las "salas" de los aportes. Los links viejos con ?sala= se traducen con shelfOf.
+export const shelves = [
+  { id: "charlas", salas: ["escenarios"], name: { es: "Charlas y conferencias", en: "Talks and conferences" } },
+  { id: "videos", salas: ["contenido"], name: { es: "Podcasts y videos", en: "Podcasts and videos" } },
+  { id: "talleres", salas: ["educacion", "mentorias"], name: { es: "Talleres, cursos y mentorías", en: "Workshops, courses and mentoring" } },
+  { id: "comunidad", salas: ["comunidad"], name: { es: "Comunidad", en: "Community" } },
+  { id: "proyectos", salas: ["codigo", "vida"], name: { es: "Proyectos e hitos", en: "Projects and milestones" } },
 ];
+export const shelfOf = (idOrSala) => shelves.find(({ id, salas }) => id === idOrSala || salas.includes(idOrSala)) ?? null;
+
+// Lo que se muestra primero. Todas tienen imagen horizontal.
+const featuredIds = ["A014", "A010", "A007", "A087", "A012", "A050"];
+
+// Repos privados: el link daría 404, así que la ficha invita a pedir acceso.
+const privateRepos = ["A071", "A075"];
 
 const milestones = [
   { id: "hito-2013-universidad", sala: "vida", date: "2013", title: { es: "Entro a la universidad", en: "I start university" }, text: null, images: [] },
@@ -20,7 +26,7 @@ const milestones = [
   { id: "hito-2016-acm-icpc", sala: "codigo", date: "2016", title: { es: "ACM-ICPC: 3.er lugar", en: "ACM-ICPC: 3rd place" }, text: null, images: [] },
 ];
 
-// Los aportes están en español; museo.en.js trae el inglés. Lo que no tiene traducción se muestra tal cual (nombres propios).
+// Los aportes están en español; biblioteca.en.js trae el inglés. Lo que no tiene traducción se muestra tal cual (nombres propios).
 const tr = (map, value) => (value ? { es: value, en: map[value] ?? value } : null);
 const fromAportes = aportes.map((piece) => ({
   ...piece,
@@ -30,16 +36,17 @@ const fromAportes = aportes.map((piece) => ({
   role: tr(en.roles, piece.role),
   place: tr(en.places, piece.place),
   metric: tr(en.metrics, piece.metric),
+  isPrivate: privateRepos.includes(piece.id),
 }));
 
 export const pieces = [...milestones, ...fromAportes];
 
-export const roomIds = rooms.map((room) => room.id);
 export const getPiece = (id) => pieces.find((piece) => piece.id === id);
+export const featured = featuredIds.map(getPiece);
 export const localized = (value, language) => (typeof value === "string" ? value : value?.[language]);
 export const photo = (name, thumb = false) => `/museo/${name}${thumb ? "-thumb" : ""}.webp`;
-// Miniatura para la lista: primera foto, o la miniatura del video de YouTube si no hay foto.
-export const pieceThumb = (piece) => piece.images?.[0] ? photo(piece.images[0], true) : piece.youtubeId ? `https://i.ytimg.com/vi/${piece.youtubeId}/hqdefault.jpg` : null;
+// Imagen de portada: primera foto, o la miniatura del video de YouTube si no hay foto.
+export const pieceThumb = (piece) => piece.images?.[0] ? photo(piece.images[0], true) : piece.youtubeId ? `https://i.ytimg.com/vi/${piece.youtubeId}/mqdefault.jpg` : null;
 
 // Año como número, o null si la pieza no tiene fecha.
 export const yearOf = (piece) => (piece.date ? Number(piece.date.slice(0, 4)) : null);

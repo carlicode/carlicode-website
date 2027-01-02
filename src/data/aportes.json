@@ -55,7 +55,7 @@
   "role": "Speaker",
   "place": "En línea",
   "text": "Charla en línea sobre cómo la IA y las automatizaciones ya están transformando la forma de trabajar y estudiar. Organizan Women+ in Firebase y Women Techmakers La Paz y El Alto.",
-  "metric": "Unas 50 personas (estimado)",
+  "metric": "Unas 50 personas",
   "href": null,
   "images": [
    "A004"
@@ -71,7 +71,7 @@
   "role": "Speaker",
   "place": "Bolivia",
   "text": "Taller dentro del AWS Community Day Bolivia, el 20 de septiembre de 2025.",
-  "metric": "Unas 50 personas en el taller y unas 100 en el evento (estimado)",
+  "metric": "Unas 50 personas en el taller y unas 100 en el evento",
   "href": "https://www.instagram.com/p/DOXE-2cEW7G/",
   "images": [
    "A005"
@@ -276,7 +276,7 @@
   "role": "Invitada",
   "place": null,
   "text": "Podcast en vivo por YouTube.",
-  "metric": "Unas 400 personas (estimado)",
+  "metric": "Unas 400 personas",
   "href": null,
   "images": [
    "A019"
@@ -308,7 +308,7 @@
   "role": "Speaker",
   "place": "UTEPSA, Santa Cruz de la Sierra",
   "text": "Charla presencial de International Women’s Day para crear un primer agente virtual con RAG y modelos fundacionales.",
-  "metric": "Unas 60 personas (estimado)",
+  "metric": "Unas 60 personas",
   "href": null,
   "images": [
    "A021"
@@ -388,7 +388,7 @@
   "role": "Entrevistada",
   "place": null,
   "text": "Entrevista en el podcast Equilibrium, disponible en Spotify.",
-  "metric": "Unas 5.000 personas (estimado)",
+  "metric": "Unas 5.000 personas",
   "href": "https://www.instagram.com/p/Crx-q6puFZx/",
   "images": [
    "A026"
@@ -885,7 +885,7 @@
   "place": null,
   "text": null,
   "metric": null,
-  "href": "https://www.tiktok.com/@carli.code/video/7551670056627801355",
+  "href": "https://www.tiktok.com/@carli.code/video/7559053295520582968",
   "images": [],
   "youtubeId": null
  },
@@ -913,7 +913,7 @@
   "place": null,
   "text": null,
   "metric": null,
-  "href": "https://www.tiktok.com/@carli.code/video/7559053295520582968",
+  "href": "https://www.tiktok.com/@carli.code/video/7551670056627801355",
   "images": [],
   "youtubeId": null
  },
@@ -1111,7 +1111,7 @@
   "role": "Speaker",
   "place": "Centro de convenciones UPSA, Santa Cruz de la Sierra",
   "text": "Charla sobre cómo aprovechar la IA para transformar un negocio. Sábado 12 de septiembre, 8:00 h, Centro de Convenciones UPSA. Organizan GDG Santa Cruz, la UPSA y Women Techmakers Santa Cruz.",
-  "metric": "Unas 300 personas (estimado)",
+  "metric": "Unas 300 personas",
   "href": null,
   "images": [
    "A077"
@@ -1303,7 +1303,7 @@
   "role": "Panelista",
   "place": "UTEPSA",
   "text": "Panel del International Women’s Day 2025 en UTEPSA, el mismo evento de la charla sobre agentes virtuales.",
-  "metric": "Unas 100 personas en el evento (estimado)",
+  "metric": "Unas 100 personas en el evento",
   "href": null,
   "images": [
    "A089"

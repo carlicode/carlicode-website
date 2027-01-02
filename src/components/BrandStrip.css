@@ -1,0 +1,13 @@
+.brand-strip .brand-strip-label { margin: 0 0 22px; text-align: center; font-size: .92rem; color: #b9b4ca; }
+.brand-strip-window { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.brand-strip-track { display: flex; width: max-content; animation: brand-strip 34s linear infinite; }
+.brand-strip ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex: none; min-width: 100vw; justify-content: space-around; }
+.brand-strip li { display: flex; align-items: center; gap: 12px; padding: 0 clamp(26px, 3.4vw, 52px); white-space: nowrap; font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; color: #fff; }
+.brand-strip img { display: block; height: 32px; width: auto; max-width: none; filter: brightness(0) invert(1); }
+.brand-strip-window:hover .brand-strip-track { animation-play-state: paused; }
+@keyframes brand-strip { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .brand-strip-track { animation: none; width: auto; }
+  .brand-strip ul { flex: 1; min-width: 0; flex-wrap: wrap; justify-content: center; gap: 22px 0; }
+  .brand-strip ul[aria-hidden] { display: none; }
+}

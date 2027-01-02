@@ -9,61 +9,59 @@ export const socialChannels = [
 ];
 
 export const services = [
-  { id: "live", name: { es: "Live colaborativo / transmisión", en: "Collaborative Live / Livestream" }, description: { es: "Hasta 60 minutos con interacción y demostración.", en: "Up to 60 minutes with interaction and demonstration." }, price: "$200",
-    length: { es: "Hasta 60 min", en: "Up to 60 min" },
-    includes: [{ es: "Transmisión en vivo colaborativa", en: "Collaborative live stream" }, { es: "Interacción con la audiencia en tiempo real", en: "Real-time interaction with the audience" }, { es: "Demostración de tu producto o servicio", en: "Demonstration of your product or service" }],
-    best: { es: "Cuando tu producto se entiende mejor haciéndolo en vivo y respondiendo preguntas.", en: "When your product makes more sense when you do it live and answer questions." } },
-  { id: "main", name: { es: "Video principal", en: "Main Video" }, description: { es: "31–90 segundos, con guion, edición y llamado a la acción.", en: "31–90 seconds, including script, editing and a call to action." }, price: "$90",
-    length: { es: "31–90 s", en: "31–90 s" },
-    includes: [{ es: "Guion para tu mensaje", en: "Script for your message" }, { es: "Edición completa del video", en: "Full video editing" }, { es: "Llamado a la acción al final", en: "Call to action at the end" }],
-    best: { es: "Para explicar con calma una idea, un producto o un proceso.", en: "To explain an idea, a product or a process without rushing." } },
-  { id: "short", name: { es: "Video corto", en: "Short Video" }, description: { es: "Gancho de 30 segundos, demo rápida o formato best seller.", en: "30-second hook, quick demo or best-seller format." }, price: "$80", featured: true,
-    length: { es: "Hasta 30 s", en: "Up to 30 s" },
-    includes: [{ es: "Gancho en los primeros segundos", en: "A hook in the first seconds" }, { es: "Demo rápida o formato best seller", en: "Quick demo or best-seller format" }],
-    best: { es: "Para que tu marca se entienda rápido y la gente se quede hasta el final.", en: "To get your brand across fast and keep people watching to the end." } },
-  { id: "mini", name: { es: "Mini clip / teaser", en: "Mini clip / teaser" }, description: { es: "Menos de 29 segundos, pensado para audio viral o en tendencia.", en: "Under 29 seconds, designed for viral or trending audio." }, price: "$60",
-    length: { es: "Menos de 29 s", en: "Under 29 s" },
-    includes: [{ es: "Clip corto y directo", en: "A short, direct clip" }, { es: "Pensado para audio viral o en tendencia", en: "Designed for viral or trending audio" }],
-    best: { es: "Para sumarte a una tendencia o adelantar algo sin hacer un video completo.", en: "To join a trend or tease something without making a full video." } },
-  { id: "carousel", name: { es: "Carrusel educativo", en: "Educational carousel" }, description: { es: "3–5 imágenes o clips verticales para TikTok e Instagram.", en: "3–5 vertical images or clips adapted for TikTok and Instagram." }, price: "$50",
-    length: { es: "3–5 piezas", en: "3–5 pieces" },
-    includes: [{ es: "3 a 5 imágenes o clips verticales", en: "3 to 5 vertical images or clips" }, { es: "Adaptado a TikTok e Instagram", en: "Adapted for TikTok and Instagram" }],
-    best: { es: "Para enseñar un concepto paso a paso, en piezas que se guardan y se comparten.", en: "To teach a concept step by step, in pieces people save and share." } },
-  { id: "story", name: { es: "Historia con mención", en: "Story with mention" }, description: { es: "Hasta 3 historias con enlace o etiqueta.", en: "Up to 3 story frames or clips, including a link or tag." }, price: "$20",
-    length: { es: "Hasta 3 historias", en: "Up to 3 stories" },
-    includes: [{ es: "Hasta 3 historias o clips", en: "Up to 3 story frames or clips" }, { es: "Enlace o etiqueta a tu marca", en: "A link or tag to your brand" }],
-    best: { es: "Para reforzar una campaña y llevar a la gente directo a tu enlace.", en: "To reinforce a campaign and send people straight to your link." } },
+  { id: "live", name: { es: "Live colaborativo / transmisión", en: "Collaborative Live / Livestream" }, description: { es: "Hasta 60 minutos con interacción y demostración.", en: "Up to 60 minutes with interaction and demonstration." }, price: "$200" },
+  { id: "main", name: { es: "Video principal", en: "Main Video" }, description: { es: "31–90 segundos, con guion, edición y llamado a la acción.", en: "31–90 seconds, including script, editing and a call to action." }, price: "$90" },
+  { id: "short", name: { es: "Video corto", en: "Short Video" }, description: { es: "Gancho de 30 segundos, demo rápida o formato best seller.", en: "30-second hook, quick demo or best-seller format." }, price: "$80", featured: true },
+  { id: "mini", name: { es: "Mini clip / teaser", en: "Mini clip / teaser" }, description: { es: "Menos de 29 segundos, pensado para audio viral o en tendencia.", en: "Under 29 seconds, designed for viral or trending audio." }, price: "$60" },
+  { id: "carousel", name: { es: "Carrusel educativo", en: "Educational carousel" }, description: { es: "3–5 imágenes o clips verticales para TikTok e Instagram.", en: "3–5 vertical images or clips adapted for TikTok and Instagram." }, price: "$50" },
+  { id: "story", name: { es: "Historia con mención", en: "Story with mention" }, description: { es: "Hasta 3 historias con enlace o etiqueta.", en: "Up to 3 story frames or clips, including a link or tag." }, price: "$20" },
+];
+
+// Qué puede traer un paquete, en el orden en que se muestra. Cada paquete dice cuántos en `items`.
+export const packageItems = [
+  { id: "short", one: { es: "video corto", en: "short video" }, many: { es: "videos cortos", en: "short videos" } },
+  { id: "main", one: { es: "video principal", en: "main video" }, many: { es: "videos principales", en: "main videos" } },
+  { id: "carousel", one: { es: "carrusel educativo", en: "educational carousel" }, many: { es: "carruseles educativos", en: "educational carousels" } },
+  { id: "live", one: { es: "live colaborativo", en: "collaborative live" }, many: { es: "lives colaborativos", en: "collaborative lives" } },
+  { id: "story", one: { es: "mención en historias", en: "story mention" }, many: { es: "menciones en historias", en: "story mentions" } },
 ];
 
 export const packages = [
   { name: "Start", description: { es: "1 video corto (30–40 s, gancho/demo) + 2 menciones en historias. Ideal para una primera colaboración.", en: "1 short video (30–40s, hook/demo) + 2 story mentions. Ideal for first collaborations." }, price: "$100",
-    includes: [{ es: "1 video corto (30–40 s, gancho/demo)", en: "1 short video (30–40s, hook/demo)" }, { es: "2 menciones en historias", en: "2 story mentions" }],
+    items: { short: 1, story: 2 },
     best: { es: "Una primera colaboración para conocernos.", en: "A first collaboration to get to know each other." } },
   { name: "Impact", description: { es: "2 videos cortos (gancho/demo) + 1 mención en historias. Pensado para impacto y conversión rápidos.", en: "2 short videos (hook/demo) + 1 story mention. Designed for quick impact and conversion." }, price: "$150", featured: true,
-    includes: [{ es: "2 videos cortos (gancho/demo)", en: "2 short videos (hook/demo)" }, { es: "1 mención en historias", en: "1 story mention" }],
+    items: { short: 2, story: 1 },
     best: { es: "Impacto y conversión rápidos.", en: "Quick impact and conversion." } },
   { name: "Educational", description: { es: "1 video principal (31–90 s) + 1 carrusel educativo + 2 menciones en historias.", en: "1 main video (31–90s) + 1 educational carousel + 2 story mentions." }, price: "$150",
-    includes: [{ es: "1 video principal (31–90 s)", en: "1 main video (31–90s)" }, { es: "1 carrusel educativo", en: "1 educational carousel" }, { es: "2 menciones en historias", en: "2 story mentions" }],
+    items: { main: 1, carousel: 1, story: 2 },
     best: { es: "Cuando tu audiencia necesita entender antes de decidir.", en: "When your audience needs to understand before deciding." } },
   { name: "Launch", description: { es: "2 videos cortos + 1 video principal + 3 menciones en historias. Ideal para lanzamientos.", en: "2 short videos + 1 main video + 3 story mentions. Ideal for launches or campaigns." }, price: "$230",
-    includes: [{ es: "2 videos cortos", en: "2 short videos" }, { es: "1 video principal", en: "1 main video" }, { es: "3 menciones en historias", en: "3 story mentions" }],
+    items: { short: 2, main: 1, story: 3 },
     best: { es: "Lanzamientos y campañas.", en: "Launches and campaigns." } },
   { name: "Authority", description: { es: "1 live colaborativo + 1 video principal + 2 videos cortos + 5 menciones en historias.", en: "1 collaborative live + 1 main video + 2 short videos + 5 story mentions." }, price: "$500",
-    includes: [{ es: "1 live colaborativo", en: "1 collaborative live" }, { es: "1 video principal", en: "1 main video" }, { es: "2 videos cortos", en: "2 short videos" }, { es: "5 menciones en historias", en: "5 story mentions" }],
+    items: { short: 2, main: 1, live: 1, story: 5 },
     best: { es: "La campaña completa: en vivo, en video y en historias.", en: "The full campaign: live, on video and in stories." } },
 ];
 
-export const brands = ["GreenCloud", "Wallbit", "Google Partner", "Global Tecno Academy", "AssureSoft"];
+export const brands = ["HONOR", "Wallbit", "Google Partner", "GreenCloud", "AssureSoft", "Global Tecno Academy"];
 
 const tiktok = (id) => `https://www.tiktok.com/@carli.code/video/${id}`;
+const results = (views, likes, saves) => [
+  { value: views, label: { es: "vistas", en: "views" } },
+  { value: likes, label: { es: "me gusta", en: "likes" } },
+  { value: saves, label: { es: "guardados", en: "saves" } },
+];
 
-// Los 5 TikToks que se embeben en el sitio. results solo con números vistos en capturas.
+// Cifras leídas de cada video en TikTok el 2027-01-01. `media` es el clip mudo y la portada en public/casos/.
+// Cada marca se confirmó con el audio del video.
 export const cases = [
-  { brand: "Wallbit", tiktokId: "7594863165230304523", href: tiktok("7594863165230304523"), topic: { es: "Cobrar del exterior: Deel, Ontop, Payoneer y Wallbit", en: "Getting paid from abroad: Deel, Ontop, Payoneer and Wallbit" }, results: [{ value: "1,132", label: { es: "me gusta", en: "likes" } }, { value: "475", label: { es: "guardados", en: "saves" } }, { value: "38", label: { es: "comentarios", en: "comments" } }] },
-  { brand: "Wallbit", tiktokId: "7551670056627801355", href: tiktok("7551670056627801355"), topic: null, results: [] },
-  { brand: "GreenCloud · Google Partner", tiktokId: "7559053295520582968", href: tiktok("7559053295520582968"), topic: null, results: [] },
-  { brand: "Global Tecno Academy", tiktokId: "7448006686490561798", href: tiktok("7448006686490561798"), topic: null, results: [] },
-  { brand: "AssureSoft", tiktokId: "7560506772188908811", href: tiktok("7560506772188908811"), topic: null, results: [] },
+  { brand: "GreenCloud · Google Partner", media: "greencloud-google", href: tiktok("7551670056627801355"), topic: { es: "Gen AI Zero to Hero Academy, curso gratuito de IA", en: "Gen AI Zero to Hero Academy, a free AI course" }, results: results("135.2K", "11.7K", "6,505") },
+  { brand: "HONOR", media: "honor", href: tiktok("7718186189760531730"), topic: { es: "HONOR 600 Elite: resistencia al agua, polvo y caídas", en: "HONOR 600 Elite: water, dust and drop resistance" }, results: results("4,260", "113", "17") },
+  { brand: "AssureSoft", media: "assuresoft", href: tiktok("7560506772188908811"), topic: { es: "Cómo postular a sus vacantes de software", en: "How to apply for its software jobs" }, results: results("66.5K", "3,153", "1,365") },
+  { brand: "Global Tecno Academy", media: "global-tecno-academy", href: tiktok("7448006686490561798"), topic: { es: "Becas para estudiar programación", en: "Scholarships to study programming" }, results: results("32.5K", "2,363", "1,095") },
+  { brand: "Wallbit", media: "wallbit-pagos", href: tiktok("7594863165230304523"), topic: { es: "Cobrar del exterior trabajando remoto", en: "Getting paid from abroad as a remote worker" }, results: results("21.1K", "1,152", "482") },
+  { brand: "Wallbit", media: "wallbit-app", href: tiktok("7559053295520582968"), topic: { es: "Mi app favorita para ahorrar mi sueldo", en: "My favorite app to save my salary" }, results: results("19.6K", "1,333", "593") },
 ];
 
 export const mediaKitPdf = { es: "/downloads/carli-code-media-kit-2026-es.pdf", en: "/downloads/carli-code-media-kit-2026-en.pdf" };
