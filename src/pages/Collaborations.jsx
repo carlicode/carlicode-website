@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Download, Mail, Send, X } from "lucide-react";
+import { ArrowUpRight, Download, Mail, Send, X } from "lucide-react";
 import Seo from "../components/Seo";
+import BrandStrip from "../components/BrandStrip";
 import ImpactCounter from "../components/ImpactCounter";
 import { useLanguage } from "../components/LanguageProvider";
 import { Build, CountUp, ScrollProgress } from "../components/motion";
 import { reducedMotion, useNearScreen } from "../components/motionHooks";
-import { brands, cases, mediaKitPdf, packages, services, socialChannels } from "../data/mediaKit";
+import { cases, mediaKitPdf, packageItems, packages, services, socialChannels } from "../data/mediaKit";
 import { brand, contact, impact } from "../data/profile";
 import portrait from "../assets/home/carli-neon.webp";
 import pyladies from "../assets/home/pyladies-ucb.webp";
@@ -18,34 +19,23 @@ const credentials = ["AWS Community Builder", "n8n Ambassador", "Women Techmaker
 const photos = [pyladies, agentics, builderLoft, selfie];
 const maxFollowers = Math.max(...socialChannels.map((c) => c.count));
 
-// Cada objetivo apunta a los formatos que mejor lo resuelven (ids de services).
-const guide = [
-  { goal: { es: "Quiero que me conozcan rápido", en: "I want people to get to know us fast" }, ids: ["short", "mini"] },
-  { goal: { es: "Quiero explicar mi producto con calma", en: "I want to explain my product properly" }, ids: ["main"] },
-  { goal: { es: "Quiero enseñar algo paso a paso", en: "I want to teach something step by step" }, ids: ["carousel"] },
-  { goal: { es: "Quiero mostrarlo en vivo y responder dudas", en: "I want to show it live and answer questions" }, ids: ["live"] },
-  { goal: { es: "Quiero reforzar una campaña", en: "I want to reinforce a campaign" }, ids: ["story"] },
-];
-
 const copy = {
   es: {
     seo: "Media kit de Carli Code: métricas, casos con marcas y tarifas públicas para colaboraciones de contenido tech en español.",
     kit: "CARLI CODE / MEDIA KIT 2026", hero: <>Tech en español para <em>tu marca.</em></>,
     heroText: "Creo contenido enseñando sobre tecnología y transformo conceptos complejos en lenguaje natural: inteligencia artificial, AWS, Python y automatización.",
-    start: "Empecemos una colaboración", pdf: "Descargar PDF", rates: "Ver formatos ↓", reached: "personas alcanzadas", estimate: "estimado",
+    start: "Empecemos una colaboración", pdf: "Descargar PDF", rates: "Ver precios ↓", reached: "personas alcanzadas",
     about: "SOBRE MÍ", aboutTitle: <>Una programadora que <em>enseña.</em></>,
     aboutOne: "Soy Carli, programadora de inteligencia artificial en Bolivia. Empecé a crear contenido porque me gusta enseñar y quería que entrar a la programación fuera más fácil para más personas.",
     aboutTwo: `Creo en español para ${brand.community}: una comunidad curiosa, práctica y con ganas de construir. También soy embajadora y speaker en comunidades como Women Techmakers, AWS y PyLadies.`,
     aboutCta: "Si tu marca tiene algo que explicar, hablemos.",
     socialLabel: "DÓNDE ESTÁ LA COMUNIDAD", socialTitle: <>Una comunidad que <em>crece.</em></>, socialText: "Seguidores en cada red, con datos confirmados.",
-    casesLabel: "CASOS CON MARCAS", casesTitle: <>Campañas que <em>ya hicimos.</em></>, casesText: "Cada video es una pieza real publicada en TikTok. Se reproducen sin sonido; toca cualquiera para verlo en TikTok.", watch: "Ver en TikTok",
-    selected: "MARCAS QUE CONFIARON", brands: <>Marcas con las que<br /><em>ya trabajé.</em></>,
-    pricing: "TARIFAS PÚBLICAS", pricingTitle: <>Elige un <em>formato.</em></>,
-    pricingText: "Todas las tarifas son públicas y están en USD. Toca un formato para ver qué incluye y para qué funciona mejor. Cada colaboración empieza con una conversación para que la idea encaje con tus objetivos y con mi audiencia.",
-    guideTitle: "¿No sabes cuál elegir?", includes: "Qué incluye", bestFor: "Funciona mejor para", order: "Pedir este formato", bestSeller: "Más vendido", usd: "USD",
-    packages: "PAQUETES DE CAMPAÑA", packagesTitle: <>O combina varios en un <em>paquete.</em></>, packagesText: "Los paquetes agrupan formatos para una campaña completa.", featured: "Destacado", orderPack: "Pedir este paquete",
-    stepsLabel: "CÓMO EMPEZAMOS", stepsTitle: <>Cuatro pasos, <em>sin enredos.</em></>,
-    steps: [["Me escribes", "Cuéntame sobre tu marca, evento o proyecto."], ["Te respondo", "En menos de 48 horas."], ["Conversamos", "Para que la idea encaje con tus objetivos y con mi audiencia."], ["Elegimos formato", "El formato o paquete que mejor encaje con lo que quieres lograr."]],
+    casesLabel: "CASOS CON MARCAS", casesTitle: <>Campañas que <em>ya hicimos.</em></>, casesText: "Seis videos reales que suman más de 279 mil vistas en TikTok. Toca cualquiera para verlo completo.", watch: "Ver en TikTok",
+    selected: "Marcas que confiaron en mí",
+    pricing: "PRECIOS", pricingTitle: <>Cuánto cuesta <em>trabajar conmigo.</em></>,
+    pricingText: "Elige un paquete o pide una sola pieza. Todos los precios están en dólares (USD).",
+    packages: "Paquetes", featured: "Recomendado", orderPack: "Pedir paquete", usd: "USD",
+    single: "¿Solo necesitas una pieza?", bestSeller: "Más vendido", order: "Pedir",
     together: "TRABAJEMOS JUNTAS", contactTitle: <>¿Hablamos de <em>tu campaña?</em></>, contactText: "Cuéntame sobre tu marca, evento o proyecto. Respondo en menos de 48 horas.",
     chosen: "Formato elegido", remove: "Quitar", interested: "Me interesa",
     name: "Tu nombre", email: "Tu email", company: "Empresa / marca", type: "Tipo de colaboración", message: "Cuéntame más", choose: "Elige una opción", send: "Enviar mensaje", talk: "Hablemos",
@@ -55,20 +45,18 @@ const copy = {
     seo: "Carli Code media kit: metrics, brand case studies and public rates for Spanish-language tech content collaborations.",
     kit: "CARLI CODE / MEDIA KIT 2026", hero: <>Tech in Spanish for <em>your brand.</em></>,
     heroText: "I create content that teaches technology and I turn complex concepts into plain language: artificial intelligence, AWS, Python and automation.",
-    start: "Start a collaboration", pdf: "Download PDF", rates: "See formats ↓", reached: "people reached", estimate: "estimate",
+    start: "Start a collaboration", pdf: "Download PDF", rates: "See prices ↓", reached: "people reached",
     about: "ABOUT ME", aboutTitle: <>A developer who <em>teaches.</em></>,
     aboutOne: "I’m Carli, an artificial intelligence developer based in Bolivia. I started creating content because I love teaching and I wanted getting into programming to be easier for more people.",
     aboutTwo: `I create in Spanish for ${brand.community}: a curious, practical community that wants to build. I’m also an ambassador and speaker in communities such as Women Techmakers, AWS and PyLadies.`,
     aboutCta: "If your brand has something to explain, let’s talk.",
     socialLabel: "WHERE THE COMMUNITY IS", socialTitle: <>A community that <em>grows.</em></>, socialText: "Followers on each platform, with confirmed numbers.",
-    casesLabel: "BRAND CASE STUDIES", casesTitle: <>Campaigns we’ve <em>already made.</em></>, casesText: "Each video is a real piece published on TikTok. They play without sound; tap any of them to watch it on TikTok.", watch: "Watch on TikTok",
-    selected: "BRANDS THAT TRUSTED ME", brands: <>Brands I’ve<br /><em>worked with.</em></>,
-    pricing: "PUBLIC RATES", pricingTitle: <>Choose a <em>format.</em></>,
-    pricingText: "All rates are public and in USD. Tap a format to see what it includes and what it works best for. Each collaboration starts with a conversation to make sure the idea fits your goals and my audience.",
-    guideTitle: "Not sure which one?", includes: "What’s included", bestFor: "Works best for", order: "Request this format", bestSeller: "Best seller", usd: "USD",
-    packages: "CAMPAIGN PACKAGES", packagesTitle: <>Or combine several in a <em>package.</em></>, packagesText: "Packages bundle formats into a complete campaign.", featured: "Featured", orderPack: "Request this package",
-    stepsLabel: "HOW WE START", stepsTitle: <>Four steps, <em>no fuss.</em></>,
-    steps: [["You write to me", "Tell me about your brand, event or project."], ["I reply", "Within 48 hours."], ["We talk", "To make sure the idea fits your goals and my audience."], ["We pick a format", "The format or package that best fits what you want to achieve."]],
+    casesLabel: "BRAND CASE STUDIES", casesTitle: <>Campaigns we’ve <em>already made.</em></>, casesText: "Six real videos with more than 279K views combined on TikTok. Tap any of them to watch it in full.", watch: "Watch on TikTok",
+    selected: "Brands that trusted me",
+    pricing: "PRICES", pricingTitle: <>What it costs to <em>work with me.</em></>,
+    pricingText: "Choose a package or request a single piece. All prices are in US dollars (USD).",
+    packages: "Packages", featured: "Recommended", orderPack: "Request package", usd: "USD",
+    single: "Just need one piece?", bestSeller: "Best seller", order: "Request",
     together: "LET’S WORK TOGETHER", contactTitle: <>Let’s talk about <em>your campaign.</em></>, contactText: "Tell me about your brand, event or project. I’ll get back to you within 48 hours.",
     chosen: "Chosen format", remove: "Remove", interested: "I’m interested in",
     name: "Your name", email: "Your email", company: "Company / brand", type: "Type of collaboration", message: "Tell me more", choose: "Select an option", send: "Send message", talk: "Let’s talk",
@@ -76,21 +64,21 @@ const copy = {
   },
 };
 
-// Parámetros del reproductor de TikTok: autoplay en silencio, en bucle y con los controles ocultos.
-const playerParams = (autoplay) => `autoplay=${autoplay ? 1 : 0}&muted=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0`;
-
-// El video solo existe mientras la tarjeta está cerca de la pantalla: así nunca suenan ni pesan los cinco a la vez.
+// Clip mudo de 7 segundos con la portada real. Solo se descarga y se reproduce cerca de la pantalla.
 function VideoCard({ item, language, t, index }) {
-  const [ref, near] = useNearScreen("350px");
+  const [ref, near] = useNearScreen("200px");
+  const src = `/casos/${item.media}`;
   return <Build as="article" className="mk-case" delay={index * 90}>
-    <div className="mk-phone" ref={ref}>
-      {near && <iframe src={`https://www.tiktok.com/player/v1/${item.tiktokId}?${playerParams(!reducedMotion())}`} allow="autoplay; encrypted-media; fullscreen" title={`${item.brand} — TikTok`} tabIndex={-1} loading="lazy" />}
-      <a className="mk-phone-link" href={item.href} target="_blank" rel="noreferrer" aria-label={`${t.watch}: ${item.brand}`}><span>{t.watch} <ArrowUpRight size={14} /></span></a>
-    </div>
+    <a className="mk-phone" ref={ref} href={item.href} target="_blank" rel="noreferrer" aria-label={`${t.watch}: ${item.brand}, ${item.topic[language]}`}>
+      <img src={`${src}.webp`} alt="" width="450" height="800" loading="lazy" />
+      {near && !reducedMotion() && <video src={`${src}.mp4`} poster={`${src}.webp`} autoPlay muted loop playsInline tabIndex={-1} aria-hidden="true" />}
+      <span>{t.watch} <ArrowUpRight size={14} /></span>
+    </a>
     <div className="mk-case-body">
+      <p className="mk-case-views"><strong>{item.results[0].value}</strong> {item.results[0].label[language]}</p>
       <h3>{item.brand}</h3>
-      {item.topic && <p>{item.topic[language]}</p>}
-      {item.results.length > 0 && <ul>{item.results.map((r) => <li key={r.value}><strong>{r.value}</strong><span>{r.label[language]}</span></li>)}</ul>}
+      <p>{item.topic[language]}</p>
+      <ul>{item.results.slice(1).map((r) => <li key={r.label.en}><strong>{r.value}</strong> {r.label[language]}</li>)}</ul>
     </div>
   </Build>;
 }
@@ -98,10 +86,8 @@ function VideoCard({ item, language, t, index }) {
 export default function Collaborations() {
   const { language } = useLanguage();
   const t = copy[language];
-  const [sel, setSel] = useState("short");
   const [request, setRequest] = useState(null);
   const [showFloat, setShowFloat] = useState(false);
-  const format = services.find((s) => s.id === sel);
 
   useEffect(() => {
     const onScroll = () => {
@@ -139,21 +125,41 @@ export default function Collaborations() {
         </div>
         <div className="mk-hero-art mk-in" style={{ "--d": "300ms" }}>
           <div className="mk-portrait"><img src={portrait} alt="Carli Code" width="900" height="1125" fetchPriority="high" /></div>
-          <div className="mk-stat"><strong>≈ <CountUp to={impact.total} /></strong><span>{t.reached}</span><em>{t.estimate}</em></div>
+          <div className="mk-stat"><strong>≈ <CountUp to={impact.total} /></strong><span>{t.reached}</span></div>
         </div>
       </div>
     </section>
 
-    <section className="mk-section mk-about">
-      <div className="mk-wrap mk-about-grid">
-        <Build>
-          <p className="eyebrow"><span /> {t.about}</p>
-          <h2 className="mk-h">{t.aboutTitle}</h2>
-          <p>{t.aboutOne}</p>
-          <p>{t.aboutTwo}</p>
-          <a className="text-link" href="#contact">{t.aboutCta} <ArrowUpRight size={15} /></a>
-        </Build>
-        <div className="mk-photos">{photos.map((src, i) => <Build key={src} className={`mk-photo mk-photo-${i}`} delay={i * 130}><img src={src} alt="" loading="lazy" /></Build>)}</div>
+    <section className="mk-section mk-cases">
+      <div className="mk-wrap">
+        <Build className="mk-head"><div><p className="eyebrow"><span /> {t.casesLabel}</p><h2 className="mk-h">{t.casesTitle}</h2></div><p className="mk-sub">{t.casesText}</p></Build>
+        <div className="mk-case-row">{cases.map((item, i) => <VideoCard key={item.media} item={item} language={language} t={t} index={i} />)}</div>
+      </div>
+      <BrandStrip label={t.selected} />
+    </section>
+
+    <section id="formats" className="mk-section mk-prices">
+      <div className="mk-wrap">
+        <Build className="mk-head"><div><p className="eyebrow"><span /> {t.pricing}</p><h2 className="mk-h">{t.pricingTitle}</h2></div><p className="mk-sub">{t.pricingText}</p></Build>
+        <h3 className="mk-prices-h">{t.packages}</h3>
+        <div className="mk-pack-grid">{packages.map((p) => <article key={p.name} className={`mk-pack${p.featured ? " is-featured" : ""}`}>
+          {p.featured && <span className="mk-pack-tag">{t.featured}</span>}
+          <h4>{p.name}</h4>
+          <p className="mk-pack-best">{p.best[language]}</p>
+          <p className="mk-pack-price"><strong>{p.price}</strong> {t.usd}</p>
+          <ul>{packageItems.map(({ id, one, many }) => {
+            const count = p.items[id] ?? 0;
+            return <li key={id} className={count ? "" : "is-off"} aria-hidden={count ? undefined : true}><b>{count || "–"}</b> {(count > 1 ? many : one)[language]}</li>;
+          })}</ul>
+          <button type="button" className={`button ${p.featured ? "button-primary" : "hero-secondary"}`} onClick={() => ask(p, "package")} aria-label={`${t.orderPack} ${p.name}`}>{t.orderPack}</button>
+        </article>)}</div>
+
+        <h3 className="mk-prices-h">{t.single}</h3>
+        <ul className="mk-single">{services.map((s) => <li key={s.id}>
+          <div><h4>{s.name[language]}{s.featured && <em>{t.bestSeller}</em>}</h4><p>{s.description[language]}</p></div>
+          <strong>{s.price}</strong>
+          <button type="button" className="button hero-secondary" onClick={() => ask(s, "format")} aria-label={`${t.order}: ${s.name[language]}`}>{t.order}</button>
+        </li>)}</ul>
       </div>
     </section>
 
@@ -172,58 +178,16 @@ export default function Collaborations() {
 
     <ImpactCounter />
 
-    <section className="mk-section mk-cases">
-      <div className="mk-wrap">
-        <Build className="mk-head"><div><p className="eyebrow"><span /> {t.casesLabel}</p><h2 className="mk-h">{t.casesTitle}</h2></div><p className="mk-sub">{t.casesText}</p></Build>
-        <div className="mk-case-row">{cases.map((item, i) => <VideoCard key={item.tiktokId} item={item} language={language} t={t} index={i} />)}</div>
-        <Build className="mk-brands"><p className="eyebrow"><span /> {t.selected}</p><div>{brands.map((name, i) => <span className="brand-chip" style={{ "--brand-delay": `${i * 85}ms` }} key={name}>{name}</span>)}</div></Build>
-      </div>
-    </section>
-
-    <section id="formats" className="mk-section mk-formats">
-      <div className="mk-wrap">
-        <Build className="mk-head"><div><p className="eyebrow"><span /> {t.pricing}</p><h2 className="mk-h">{t.pricingTitle}</h2></div><p className="mk-sub">{t.pricingText}</p></Build>
-        <Build className="mk-guide">
-          <h3>{t.guideTitle}</h3>
-          <ul>{guide.map((g) => <li key={g.ids.join()}><span>{g.goal[language]}</span><div>{g.ids.map((id) => <button type="button" key={id} className={sel === id ? "is-on" : ""} onClick={() => setSel(id)}>{services.find((s) => s.id === id).name[language]}</button>)}</div></li>)}</ul>
+    <section className="mk-section mk-about">
+      <div className="mk-wrap mk-about-grid">
+        <Build>
+          <p className="eyebrow"><span /> {t.about}</p>
+          <h2 className="mk-h">{t.aboutTitle}</h2>
+          <p>{t.aboutOne}</p>
+          <p>{t.aboutTwo}</p>
+          <a className="text-link" href="#contact">{t.aboutCta} <ArrowUpRight size={15} /></a>
         </Build>
-        <div className="mk-picker">
-          <Build className="mk-list" role="tablist">{services.map((s) => <button type="button" role="tab" aria-selected={sel === s.id} key={s.id} className={sel === s.id ? "is-on" : ""} onClick={() => setSel(s.id)}>
-            <span><b>{s.name[language]}</b>{s.featured && <em>{t.bestSeller}</em>}<small>{s.length[language]}</small></span><strong>{s.price}</strong>
-          </button>)}</Build>
-          <div className="mk-panel" key={format.id} role="tabpanel">
-            <p className="mk-panel-price"><strong>{format.price}</strong><span>{t.usd}</span>{format.featured && <em>{t.bestSeller}</em>}</p>
-            <h3>{format.name[language]}</h3>
-            <p className="mk-panel-desc">{format.description[language]}</p>
-            <h4>{t.includes}</h4>
-            <ul>{format.includes.map((inc, i) => <li key={inc.en} style={{ "--i": i }}><Check size={16} /> {inc[language]}</li>)}</ul>
-            <h4>{t.bestFor}</h4>
-            <p className="mk-panel-best">{format.best[language]}</p>
-            <button type="button" className="button button-primary" onClick={() => ask(format, "format")}>{t.order} <ArrowUpRight size={17} /></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section className="mk-section mk-packages">
-      <div className="mk-wrap">
-        <Build className="mk-head"><div><p className="eyebrow"><span /> {t.packages}</p><h2 className="mk-h">{t.packagesTitle}</h2></div><p className="mk-sub">{t.packagesText}</p></Build>
-        <div className="mk-pack-grid">{packages.map((p, i) => <Build as="article" key={p.name} className={`mk-pack${p.featured ? " is-featured" : ""}`} delay={i * 110}>
-          {p.featured && <span className="mk-pack-tag">★ {t.featured}</span>}
-          <h3>{p.name}</h3>
-          <p className="mk-pack-price"><strong>{p.price}</strong><span>{t.usd}</span></p>
-          <h4>{t.includes}</h4>
-          <ul>{p.includes.map((inc, k) => <li key={inc.en} style={{ "--i": k }}><Check size={15} /> {inc[language]}</li>)}</ul>
-          <p className="mk-pack-best">{p.best[language]}</p>
-          <button type="button" className="button hero-secondary" onClick={() => ask(p, "package")}>{t.orderPack} <ArrowUpRight size={16} /></button>
-        </Build>)}</div>
-      </div>
-    </section>
-
-    <section className="mk-section mk-steps">
-      <div className="mk-wrap">
-        <Build><p className="eyebrow"><span /> {t.stepsLabel}</p><h2 className="mk-h">{t.stepsTitle}</h2></Build>
-        <ol className="mk-steps-row">{t.steps.map(([title, text], i) => <Build as="li" key={title} delay={i * 160}><span className="mk-step-n">{i + 1}</span><h3>{title}</h3><p>{text}</p></Build>)}</ol>
+        <div className="mk-photos">{photos.map((src, i) => <Build key={src} className={`mk-photo mk-photo-${i}`} delay={i * 130}><img src={src} alt="" loading="lazy" /></Build>)}</div>
       </div>
     </section>
 

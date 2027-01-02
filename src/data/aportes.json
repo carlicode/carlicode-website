@@ -55,7 +55,7 @@
   "role": "Speaker",
   "place": "En línea",
   "text": "Charla en línea sobre cómo la IA y las automatizaciones ya están transformando la forma de trabajar y estudiar. Organizan Women+ in Firebase y Women Techmakers La Paz y El Alto.",
-  "metric": "Unas 50 personas (estimado)",
+  "metric": "Unas 50 personas",
   "href": null,
   "images": [
    "A004"
@@ -71,7 +71,7 @@
   "role": "Speaker",
   "place": "Bolivia",
   "text": "Taller dentro del AWS Community Day Bolivia, el 20 de septiembre de 2025.",
-  "metric": "Unas 50 personas en el taller y unas 100 en el evento (estimado)",
+  "metric": "Unas 50 personas en el taller y unas 100 en el evento",
   "href": "https://www.instagram.com/p/DOXE-2cEW7G/",
   "images": [
    "A005"
@@ -276,7 +276,7 @@
   "role": "Invitada",
   "place": null,
   "text": "Podcast en vivo por YouTube.",
-  "metric": "Unas 400 personas (estimado)",
+  "metric": "Unas 400 personas",
   "href": null,
   "images": [
    "A019"
@@ -308,7 +308,7 @@
   "role": "Speaker",
   "place": "UTEPSA, Santa Cruz de la Sierra",
   "text": "Charla presencial de International Women’s Day para crear un primer agente virtual con RAG y modelos fundacionales.",
-  "metric": "Unas 60 personas (estimado)",
+  "metric": "Unas 60 personas",
   "href": null,
   "images": [
    "A021"
@@ -388,7 +388,7 @@
   "role": "Entrevistada",
   "place": null,
   "text": "Entrevista en el podcast Equilibrium, disponible en Spotify.",
-  "metric": "Unas 5.000 personas (estimado)",
+  "metric": "Unas 5.000 personas",
   "href": "https://www.instagram.com/p/Crx-q6puFZx/",
   "images": [
    "A026"
@@ -885,7 +885,7 @@
   "place": null,
   "text": null,
   "metric": null,
-  "href": "https://www.tiktok.com/@carli.code/video/7551670056627801355",
+  "href": "https://www.tiktok.com/@carli.code/video/7559053295520582968",
   "images": [],
   "youtubeId": null
  },
@@ -913,7 +913,7 @@
   "place": null,
   "text": null,
   "metric": null,
-  "href": "https://www.tiktok.com/@carli.code/video/7559053295520582968",
+  "href": "https://www.tiktok.com/@carli.code/video/7551670056627801355",
   "images": [],
   "youtubeId": null
  },
@@ -1004,40 +1004,44 @@
  {
   "id": "A069",
   "sala": "codigo",
-  "date": null,
-  "title": "video-concepto-tech",
+  "date": "2026-10",
+  "title": "Videos de tecnología con IA",
   "event": "GitHub",
   "role": "Autora",
   "place": null,
-  "text": null,
+  "text": "Skill de Claude Code que convierte un tema en un video vertical con código y diagramas animados.",
   "metric": null,
   "href": "https://github.com/carlicode/video-concepto-tech",
-  "images": [],
+  "images": [
+   "A069"
+  ],
   "youtubeId": null
  },
  {
   "id": "A070",
   "sala": "codigo",
-  "date": null,
-  "title": "experimento-lean-aws (BugDojo)",
+  "date": "2026-10",
+  "title": "BugDojo",
   "event": "GitHub",
   "role": "Autora",
   "place": null,
-  "text": null,
+  "text": "App para practicar lógica de programación, hecha con AWS serverless para un experimento en vivo.",
   "metric": null,
   "href": "https://github.com/carlicode/experimento-lean-aws",
-  "images": [],
+  "images": [
+   "A070"
+  ],
   "youtubeId": null
  },
  {
   "id": "A071",
   "sala": "codigo",
-  "date": null,
-  "title": "aif-c01-study-lab",
+  "date": "2026-10",
+  "title": "Study Lab: AWS AI Practitioner",
   "event": "GitHub",
   "role": "Autora",
   "place": null,
-  "text": null,
+  "text": "Página de estudio para preparar el examen AIF-C01.",
   "metric": null,
   "href": "https://github.com/carlicode/aif-c01-study-lab",
   "images": [],
@@ -1046,12 +1050,12 @@
  {
   "id": "A072",
   "sala": "codigo",
-  "date": null,
-  "title": "chroma-to-opensearch",
+  "date": "2026-09",
+  "title": "De Chroma a OpenSearch",
   "event": "GitHub",
   "role": "Autora",
   "place": null,
-  "text": null,
+  "text": "Comparación de búsqueda vectorial en local y en AWS, con los mismos datos.",
   "metric": null,
   "href": "https://github.com/carlicode/chroma-to-opensearch",
   "images": [],
@@ -1060,26 +1064,28 @@
  {
   "id": "A073",
   "sala": "codigo",
-  "date": null,
-  "title": "andina-agent-demo",
+  "date": "2026-10",
+  "title": "Asistente vs. agente de IA",
   "event": "GitHub",
   "role": "Autora",
   "place": null,
-  "text": null,
+  "text": "Demo en vivo: un asistente te dice qué hacer, un agente lo hace.",
   "metric": null,
   "href": "https://github.com/carlicode/andina-agent-demo",
-  "images": [],
+  "images": [
+   "A073"
+  ],
   "youtubeId": null
  },
  {
   "id": "A075",
   "sala": "codigo",
-  "date": null,
-  "title": "wabi-sabi",
+  "date": "2026-05",
+  "title": "Wabi Sabi",
   "event": "GitHub",
   "role": "Autora",
   "place": null,
-  "text": null,
+  "text": "App de productividad.",
   "metric": null,
   "href": "https://github.com/carlicode/wabi-sabi",
   "images": [],
@@ -1111,7 +1117,7 @@
   "role": "Speaker",
   "place": "Centro de convenciones UPSA, Santa Cruz de la Sierra",
   "text": "Charla sobre cómo aprovechar la IA para transformar un negocio. Sábado 12 de septiembre, 8:00 h, Centro de Convenciones UPSA. Organizan GDG Santa Cruz, la UPSA y Women Techmakers Santa Cruz.",
-  "metric": "Unas 300 personas (estimado)",
+  "metric": "Unas 300 personas",
   "href": null,
   "images": [
    "A077"
@@ -1303,7 +1309,7 @@
   "role": "Panelista",
   "place": "UTEPSA",
   "text": "Panel del International Women’s Day 2025 en UTEPSA, el mismo evento de la charla sobre agentes virtuales.",
-  "metric": "Unas 100 personas en el evento (estimado)",
+  "metric": "Unas 100 personas en el evento",
   "href": null,
   "images": [
    "A089"
@@ -1404,6 +1410,50 @@
   "images": [
    "A095"
   ],
+  "youtubeId": null
+ },
+ {
+  "id": "A096",
+  "sala": "contenido",
+  "date": "2026-07-17",
+  "title": "AWS Strands Agents vs LangChain: A Practical Guide to Choosing the Right Framework",
+  "event": "AWS Builder Center",
+  "role": "Autora",
+  "place": null,
+  "text": "Artículo en inglés: quién controla la lógica del agente en cada herramienta, cuánto código pide y cuándo elegir una u otra.",
+  "metric": null,
+  "href": "https://builder.aws.com/content/3GdRHf0GucqKUyoaqORAc8giHOF/aws-strands-agents-vs-langchain-a-practical-guide-to-choosing-the-right-framework",
+  "images": [],
+  "youtubeId": null
+ },
+ {
+  "id": "A097",
+  "sala": "contenido",
+  "date": "2026-10-30",
+  "title": "BugDojo: un experimento Lean en AWS serverless que 65 personas probaron en vivo",
+  "event": "AWS Builder Center",
+  "role": "Autora",
+  "place": null,
+  "text": "Artículo: cómo diseñé, publiqué y medí una app de programación con AWS serverless durante una charla.",
+  "metric": null,
+  "href": "https://builder.aws.com/content/3L9orftf5wwwYGP6jd7nnY5TGse/bugdojo-un-experimento-lean-en-aws-serverless-que-65-personas-probaron-en-vivo",
+  "images": [
+   "A097"
+  ],
+  "youtubeId": null
+ },
+ {
+  "id": "A098",
+  "sala": "contenido",
+  "date": "2026-12-15",
+  "title": "Amazon Ergo in Spanish vs. 6 open-weight models: 1,679 tests for $1",
+  "event": "AWS Builder Center",
+  "role": "Autora",
+  "place": null,
+  "text": "Artículo en inglés: comparé Amazon Ergo con seis modelos abiertos usando español latinoamericano. Ergo ganó casi todo, a unas 5 veces el costo.",
+  "metric": null,
+  "href": "https://builder.aws.com/content/3NUbaiEa3pPk9zT5cGnFD0CNd7d/amazon-ergo-in-spanish-vs-6-open-weight-models-1679-tests-for-dollar1",
+  "images": [],
   "youtubeId": null
  }
 ]

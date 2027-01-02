@@ -1,9 +1,11 @@
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, generatePath, useLocation, useParams } from "react-router-dom";
 
 // Links viejos que ya se compartieron siguen funcionando y conservan ?lang=.
 export default function Redirect({ to }) {
   const { search } = useLocation();
-  const [path, query] = to.split("?");
+  const routeParams = useParams();
+  const [pattern, query] = to.split("?");
+  const path = generatePath(pattern, routeParams);
   const params = new URLSearchParams(query);
   new URLSearchParams(search).forEach((value, key) => params.set(key, value));
   const qs = params.toString();

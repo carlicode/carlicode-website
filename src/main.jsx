@@ -8,18 +8,21 @@ import { LanguageProvider } from "./components/LanguageProvider";
 import Collaborations from "./pages/Collaborations";
 import Contact from "./pages/Contact";
 import CV from "./pages/CV";
-import Museum from "./pages/Museum";
-import MuseumPiece from "./pages/MuseumPiece";
+import Learn from "./pages/Learn";
+import Library from "./pages/Library";
+import LibraryPiece from "./pages/LibraryPiece";
 import NotFound from "./pages/NotFound";
 import "./index.css";
 import "./App.css";
 
 const redirects = {
+  "/museo": "/biblioteca",
+  "/museo/:id": "/biblioteca/:id",
   "/collaborations": "/media-kit",
   "/colaboraciones": "/media-kit",
   "/coalboraciones": "/media-kit",
-  "/comunidad": "/museo?sala=comunidad",
-  "/comunidades": "/museo?sala=comunidad",
+  "/comunidad": "/biblioteca?estante=comunidad",
+  "/comunidades": "/biblioteca?estante=comunidad",
 };
 
 ReactDOM.createRoot(document.getElementById("root")).render(
@@ -29,9 +32,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<App />} />
+            <Route path="/aprende" element={<Learn />} />
             <Route path="/media-kit" element={<Collaborations />} />
-            <Route path="/museo" element={<Museum />} />
-            <Route path="/museo/:id" element={<MuseumPiece />} />
+            <Route path="/biblioteca" element={<Library />} />
+            <Route path="/biblioteca/:id" element={<LibraryPiece />} />
             <Route path="/contacto" element={<Contact />} />
             <Route path="/cv" element={<CV />} />
             {Object.entries(redirects).map(([from, to]) => <Route key={from} path={from} element={<Redirect to={to} />} />)}
