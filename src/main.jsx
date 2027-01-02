@@ -8,6 +8,7 @@ import { LanguageProvider } from "./components/LanguageProvider";
 import Collaborations from "./pages/Collaborations";
 import Contact from "./pages/Contact";
 import CV from "./pages/CV";
+import Learn from "./pages/Learn";
 import Library from "./pages/Library";
 import LibraryPiece from "./pages/LibraryPiece";
 import NotFound from "./pages/NotFound";
@@ -31,6 +32,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<App />} />
+            <Route path="/aprende" element={<Learn />} />
             <Route path="/media-kit" element={<Collaborations />} />
             <Route path="/biblioteca" element={<Library />} />
             <Route path="/biblioteca/:id" element={<LibraryPiece />} />

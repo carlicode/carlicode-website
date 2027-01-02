@@ -1411,5 +1411,49 @@
    "A095"
   ],
   "youtubeId": null
+ },
+ {
+  "id": "A096",
+  "sala": "contenido",
+  "date": "2026-07-17",
+  "title": "AWS Strands Agents vs LangChain: A Practical Guide to Choosing the Right Framework",
+  "event": "AWS Builder Center",
+  "role": "Autora",
+  "place": null,
+  "text": "Artículo en inglés: quién controla la lógica del agente en cada herramienta, cuánto código pide y cuándo elegir una u otra.",
+  "metric": null,
+  "href": "https://builder.aws.com/content/3GdRHf0GucqKUyoaqORAc8giHOF/aws-strands-agents-vs-langchain-a-practical-guide-to-choosing-the-right-framework",
+  "images": [],
+  "youtubeId": null
+ },
+ {
+  "id": "A097",
+  "sala": "contenido",
+  "date": "2026-10-30",
+  "title": "BugDojo: un experimento Lean en AWS serverless que 65 personas probaron en vivo",
+  "event": "AWS Builder Center",
+  "role": "Autora",
+  "place": null,
+  "text": "Artículo: cómo diseñé, publiqué y medí una app de programación con AWS serverless durante una charla.",
+  "metric": null,
+  "href": "https://builder.aws.com/content/3L9orftf5wwwYGP6jd7nnY5TGse/bugdojo-un-experimento-lean-en-aws-serverless-que-65-personas-probaron-en-vivo",
+  "images": [
+   "A097"
+  ],
+  "youtubeId": null
+ },
+ {
+  "id": "A098",
+  "sala": "contenido",
+  "date": "2026-12-15",
+  "title": "Amazon Ergo in Spanish vs. 6 open-weight models: 1,679 tests for $1",
+  "event": "AWS Builder Center",
+  "role": "Autora",
+  "place": null,
+  "text": "Artículo en inglés: comparé Amazon Ergo con seis modelos abiertos usando español latinoamericano. Ergo ganó casi todo, a unas 5 veces el costo.",
+  "metric": null,
+  "href": "https://builder.aws.com/content/3NUbaiEa3pPk9zT5cGnFD0CNd7d/amazon-ergo-in-spanish-vs-6-open-weight-models-1679-tests-for-dollar1",
+  "images": [],
+  "youtubeId": null
  }
 ]

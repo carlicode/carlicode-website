@@ -10,8 +10,8 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const copy = language === "es"
-    ? { links: [["/#aprende", "Aprende"], ["/biblioteca", "Biblioteca"], ["/media-kit", "Trabaja conmigo"]], cta: "Hablemos", menu: open ? "Cerrar menú" : "Abrir menú" }
-    : { links: [["/#aprende", "Learn"], ["/biblioteca", "Library"], ["/media-kit", "Work with me"]], cta: "Let’s talk", menu: open ? "Close menu" : "Open menu" };
+    ? { links: [["/aprende", "Aprende"], ["/biblioteca", "Biblioteca"], ["/media-kit", "Trabaja conmigo"]], cta: "Hablemos", menu: open ? "Cerrar menú" : "Abrir menú" }
+    : { links: [["/aprende", "Learn"], ["/biblioteca", "Library"], ["/media-kit", "Work with me"]], cta: "Let’s talk", menu: open ? "Close menu" : "Open menu" };
   return <header className={`site-header${open ? " menu-open" : ""}`}>
     <a href="/" className="brand" aria-label="Carli Code"><span className="brand-square"><i /></span><b>Carli Code</b></a>
     <nav id="primary-nav" aria-label="Primary navigation">{copy.links.map(([href, label]) => <a key={href} href={href} aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a href="/contacto" className="nav-contact">{copy.cta}</a></nav>

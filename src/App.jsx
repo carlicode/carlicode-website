@@ -31,7 +31,7 @@ const copy = {
       { kind: "Charla TEDx", title: "Rompiendo el molde con IA", text: "Una charla sobre inteligencia artificial.", cta: "Ver charla" },
     ],
     topics: ["Python", "Agentes de IA", "Chatbots", "Ciencia de datos", "Anaconda y Jupyter"],
-    more: "Ver toda mi biblioteca",
+    more: "Ver la ruta completa",
     proofLabel: "Comunidad y marcas",
     brands: "Marcas que confiaron en mí",
     contactTitle: <>¿Hacemos algo <em>juntos?</em></>,
@@ -55,7 +55,7 @@ const copy = {
       { kind: "TEDx talk", title: "Breaking the mold with AI", text: "A talk about artificial intelligence. In Spanish.", cta: "Watch talk" },
     ],
     topics: ["Python", "AI agents", "Chatbots", "Data science", "Anaconda and Jupyter"],
-    more: "See my whole library",
+    more: "See the full path",
     proofLabel: "Community and brands",
     brands: "Brands that trusted me",
     contactTitle: <>Shall we make something <em>together?</em></>,
@@ -93,7 +93,7 @@ export default function App() {
       </div>
       <figure className="home-portrait"><img src={portrait} alt="Carli Code" width="1000" height="1000" fetchPriority="high" /></figure>
       <nav className="home-paths" aria-label={t.pathsLabel}>
-        <a className="home-path home-path-learn" href="#aprende"><GraduationCap size={30} /><span><strong>{t.learn.title}</strong><small>{t.learn.text}</small></span><ArrowRight size={22} /></a>
+        <a className="home-path home-path-learn" href="/aprende"><GraduationCap size={30} /><span><strong>{t.learn.title}</strong><small>{t.learn.text}</small></span><ArrowRight size={22} /></a>
         <a className="home-path" href="/media-kit"><Megaphone size={30} /><span><strong>{t.work.title}</strong><small>{t.work.text}</small></span><ArrowRight size={22} /></a>
       </nav>
     </section>
@@ -109,7 +109,7 @@ export default function App() {
           <div><p className="home-piece-kind">{piece.kind}</p><h3>{piece.title}</h3><p>{piece.text}</p><span className="home-piece-cta">{image ? <Play size={15} fill="currentColor" /> : <ArrowUpRight size={17} />} {piece.cta}</span></div>
         </a></Reveal>;
       })}</div>
-      <a className="text-link" href="/biblioteca">{t.more} <ArrowRight size={17} /></a>
+      <a className="text-link" href="/aprende">{t.more} <ArrowRight size={17} /></a>
     </section>
 
     <section className="home-proof" aria-label={t.proofLabel}>
